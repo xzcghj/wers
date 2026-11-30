@@ -11,6 +11,7 @@ Seria darmowych wtyczek VST3 na Windows do wokalu i miksu. *Free VST3 plugins fo
 | **WERS Lampa** | Kompresor z charakterem: optyczny albo lampowy, ze wskaźnikiem VU. Równo, gęsto i ciepło. 26 presetów |
 | **WERS Powiew** | Dynamiczna obecność i powietrze na górze pasma, bez syczenia. 22 presety |
 | **WERS Pogłos** | Algorytmiczny pogłos: osiem algorytmów, trzy epoki brzmienia, 60 presetów |
+| **WERS Szlif** | Mastering w jednej wtyczce: korektor, dynamika w trzech pasmach, stereo, limiter true peak i pomiar LUFS, który sam trafia w cel. 23 presety |
 
 ![WERS](docs/img/wers.png)
 
@@ -29,11 +30,13 @@ Seria darmowych wtyczek VST3 na Windows do wokalu i miksu. *Free VST3 plugins fo
   <img src="plugins/poglos/docs/poglos.png" width="49%" alt="WERS Pogłos">
 </p>
 
+![WERS Szlif](plugins/szlif/docs/szlif.png)
+
 ## Pobieranie
 
 Gotowe wtyczki są w zakładce [Releases](../../releases). Pobierz `WERS-Windows.zip`, rozpakuj i kliknij dwa razy `zainstaluj_wers.bat`. Potem w DAW uruchom ponowne skanowanie wtyczek.
 
-Paczka zawiera wszystkie siedem wtyczek: WERS, Barwę, Refren, Docisk, Lampę, Powiew i Pogłos.
+Paczka zawiera siedem wtyczek: WERS, Barwę, Refren, Docisk, Lampę, Powiew i Pogłos. Szlifu jeszcze w niej nie ma: zbuduj go ze źródeł (niżej) i zainstaluj plikiem `zainstaluj.bat` z folderu `plugins/szlif`.
 
 Wymagania: Windows 10 lub 11 (64-bit) i DAW obsługujący VST3. Rozpoznawanie tekstu w WERS potrzebuje procesora z AVX2 (praktycznie każdy z ostatnich 10 lat). Najlepiej działa w REAPERze, ale wszystkie działają w każdym DAW-ie z VST3.
 
@@ -180,6 +183,20 @@ Dwa duże pokrętła, **Obecność** i **Powietrze**, rozjaśniają wokal, instr
 
 Algorytmiczny pogłos, gęsty i gładki, bez metalicznego dzwonienia. Osiem algorytmów (Sala, Pokój, Płyta, Komora, Ambient, Katedra, Błysk, Nieliniowy), trzy epoki brzmienia i 60 presetów w dziesięciu grupach. Pokrętło Czas to prawdziwy RT60, sprawdzany w testach na odpowiedzi impulsowej. Bez żadnych nagranych odpowiedzi impulsowych, wszystko liczy sam. Plik: `WERS Poglos.vst3`.
 
+## Mastering
+
+### [WERS Szlif](plugins/szlif)
+
+Cały łańcuch masteringu w jednym oknie, w kolejności, w jakiej ustawia go realizator:
+- korektor w środku i bokach, z punktami do przeciągania prosto na widmie i podpowiedzią balansu tonalnego;
+- dynamika w trzech pasmach, które sumują się płasko, z solo każdego pasma;
+- szerokość stereo i mono bas, przy których suma mono się nie zmienia;
+- ciepło i miękki clip liczone przy czterokrotnym nadpróbkowaniu;
+- limiter true peak, który nie przepuszcza nic ponad sufit, także między próbkami;
+- dither do 16 i 24 bitów.
+
+Głośność mierzy jak serwisy streamingowe (EBU R128): chwilowa, krótka i zintegrowana, zakres LRA i true peak. **Dopasuj do celu** sam ustawia głośność mastera, krok po kroku, aż trafi w −16, −14, −11 albo −9 LUFS. **Porównaj** puszcza oryginał tak samo głośno jak master, więc porównujesz brzmienie, a nie poziom. Plik: `WERS Szlif.vst3`.
+
 ## Budowanie ze źródeł
 
 Potrzebne: Visual Studio 2022 z C++, CMake 3.22 lub nowszy, Git.
@@ -191,7 +208,7 @@ cmake --build build --config Release --target WERS_VST3 WersBarwa_VST3 WersRefre
 
 Gotowe wtyczki powstają w `build\plugins\wers\plugin\WERS_artefacts\Release\VST3\WERS.vst3`, `build\plugins\barwa\WersBarwa_artefacts\Release\VST3\WERS Barwa.vst3` i `build\plugins\refren\WersRefren_artefacts\Release\VST3\WERS Refren.vst3`. Skrypt `scripts\build_windows.bat` robi to samo i uruchamia też testy oraz pluginval.
 
-Docisk, Lampa, Powiew i Pogłos to osobne projekty CMake w swoich folderach. Korzystają ze wspólnego wyglądu z `libs/ui` i pomocy testowych z `libs/test`. Każdą buduje się tak samo, na przykład Docisk:
+Docisk, Lampa, Powiew, Pogłos i Szlif to osobne projekty CMake w swoich folderach. Korzystają ze wspólnego wyglądu z `libs/ui` i pomocy testowych z `libs/test`. Każdą buduje się tak samo, na przykład Docisk:
 
 ```
 cd plugins/docisk
@@ -203,7 +220,7 @@ build\Release\doc_plugin_tests.exe
 
 Gotowa wtyczka jest w `build\WersDocisk_artefacts\Release\VST3`, a `zainstaluj.bat` w folderze wtyczki sam ją tam znajdzie. Nazwy testów każdej wtyczki są w jej README.
 
-Układ repozytorium: `libs/dsp`, `libs/ui` i `libs/test` to wspólna baza serii, a `plugins/wers`, `plugins/barwa` i `plugins/refren` to same wtyczki. Każda z nich powstaje funkcją `wers_add_plugin` z `cmake/WersPlugin.cmake`. Efekty do miksu siedzą w `plugins/docisk`, `plugins/lampa`, `plugins/powiew` i `plugins/poglos`.
+Układ repozytorium: `libs/dsp`, `libs/ui` i `libs/test` to wspólna baza serii, a `plugins/wers`, `plugins/barwa` i `plugins/refren` to same wtyczki. Każda z nich powstaje funkcją `wers_add_plugin` z `cmake/WersPlugin.cmake`. Efekty do miksu siedzą w `plugins/docisk`, `plugins/lampa`, `plugins/powiew` i `plugins/poglos`, a mastering w `plugins/szlif`.
 
 ## Licencja
 

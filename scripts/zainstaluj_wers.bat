@@ -19,6 +19,8 @@ set "P6=WERS Powiew.vst3"
 set "B6=plugins\powiew\build\WersPowiew_artefacts\Release\VST3"
 set "P7=WERS Poglos.vst3"
 set "B7=plugins\poglos\build\WersPoglos_artefacts\Release\VST3"
+set "P8=WERS Szlif.vst3"
+set "B8=plugins\szlif\build\WersSzlif_artefacts\Release\VST3"
 
 rem Nothing to copy means nothing to ask the administrator for.
 set /a FOUND=0
@@ -35,6 +37,8 @@ if defined SRC set /a FOUND+=1
 call :locate "%P6%" "%B6%"
 if defined SRC set /a FOUND+=1
 call :locate "%P7%" "%B7%"
+if defined SRC set /a FOUND+=1
+call :locate "%P8%" "%B8%"
 if defined SRC set /a FOUND+=1
 if %FOUND%==0 goto nothing_found
 
@@ -65,6 +69,7 @@ call :install "%P4%" "%B4%"
 call :install "%P5%" "%B5%"
 call :install "%P6%" "%B6%"
 call :install "%P7%" "%B7%"
+call :install "%P8%" "%B8%"
 echo.
 echo   Zainstalowano %DONE% z %FOUND% wtyczek do folderu:
 echo   "%TARGET%"
@@ -90,7 +95,7 @@ exit /b 1
 :not_in_zip
 echo   Nie znalazlem zadnej wtyczki. Obok tego pliku powinny lezec foldery
 echo   WERS.vst3, WERS Barwa.vst3, WERS Refren.vst3, WERS Docisk.vst3,
-echo   WERS Lampa.vst3, WERS Powiew.vst3 i WERS Poglos.vst3, kazdy w calosci.
+echo   WERS Lampa.vst3, WERS Powiew.vst3, WERS Poglos.vst3 i WERS Szlif.vst3, kazdy w calosci.
 echo   Ten plik jest w folderze:
 echo   "%HERE%"
 echo.
