@@ -36,7 +36,7 @@ Seria darmowych wtyczek VST3 na Windows do wokalu i miksu. *Free VST3 plugins fo
 
 Gotowe wtyczki są w zakładce [Releases](../../releases). Pobierz `WERS-Windows.zip`, rozpakuj i kliknij dwa razy `zainstaluj_wers.bat`. Potem w DAW uruchom ponowne skanowanie wtyczek.
 
-Paczka zawiera siedem wtyczek: WERS, Barwę, Refren, Docisk, Lampę, Powiew i Pogłos. Szlifu jeszcze w niej nie ma: zbuduj go ze źródeł (niżej) i zainstaluj plikiem `zainstaluj.bat` z folderu `plugins/szlif`.
+Paczka zawiera wszystkie osiem wtyczek: WERS, Barwę, Refren, Docisk, Lampę, Powiew, Pogłos i Szlif.
 
 Wymagania: Windows 10 lub 11 (64-bit) i DAW obsługujący VST3. Rozpoznawanie tekstu w WERS potrzebuje procesora z AVX2 (praktycznie każdy z ostatnich 10 lat). Najlepiej działa w REAPERze, ale wszystkie działają w każdym DAW-ie z VST3.
 
@@ -49,7 +49,7 @@ Jeden plik `WERS.vst3`, trzy role wybierane w oknie wtyczki: Wokal, Bit i Master
 ### Instalacja na Windows
 
 1. Rozpakuj cały ZIP. Instalator uruchomiony z wnętrza ZIP-a nie widzi wtyczek i mówi o tym.
-2. Kliknij dwa razy `zainstaluj_wers.bat`. Instaluje wszystkie siedem wtyczek do `C:\Program Files\Common Files\VST3`, więc Windows zapyta o zgodę administratora. Na koniec pokazuje, ile wtyczek skopiował, i otwiera ten folder.
+2. Kliknij dwa razy `zainstaluj_wers.bat`. Instaluje wszystkie osiem wtyczek do `C:\Program Files\Common Files\VST3`, więc Windows zapyta o zgodę administratora. Na koniec pokazuje, ile wtyczek skopiował, i otwiera ten folder.
 3. W DAW uruchom ponowne skanowanie wtyczek.
 
 Instalator szuka folderów `.vst3` obok siebie, w folderze `VST3` obok siebie i w folderze `build` tego projektu. Na komputerze, na którym budujesz, krok `package` w `job.txt` składa paczkę `dist\WERS-Windows.zip`: foldery `.vst3`, `zainstaluj_wers.bat` i `CZYTAJ.txt`.
