@@ -10,6 +10,15 @@ set "P2=WERS Barwa.vst3"
 set "B2=plugins\barwa\WersBarwa_artefacts\Release\VST3"
 set "P3=WERS Refren.vst3"
 set "B3=plugins\refren\WersRefren_artefacts\Release\VST3"
+rem The mix effects are standalone projects, each with a build folder of its own.
+set "P4=WERS Docisk.vst3"
+set "B4=plugins\docisk\build\WersDocisk_artefacts\Release\VST3"
+set "P5=WERS Lampa.vst3"
+set "B5=plugins\lampa\build\WersLampa_artefacts\Release\VST3"
+set "P6=WERS Powiew.vst3"
+set "B6=plugins\powiew\build\WersPowiew_artefacts\Release\VST3"
+set "P7=WERS Poglos.vst3"
+set "B7=plugins\poglos\build\WersPoglos_artefacts\Release\VST3"
 
 rem Nothing to copy means nothing to ask the administrator for.
 set /a FOUND=0
@@ -18,6 +27,14 @@ if defined SRC set /a FOUND+=1
 call :locate "%P2%" "%B2%"
 if defined SRC set /a FOUND+=1
 call :locate "%P3%" "%B3%"
+if defined SRC set /a FOUND+=1
+call :locate "%P4%" "%B4%"
+if defined SRC set /a FOUND+=1
+call :locate "%P5%" "%B5%"
+if defined SRC set /a FOUND+=1
+call :locate "%P6%" "%B6%"
+if defined SRC set /a FOUND+=1
+call :locate "%P7%" "%B7%"
 if defined SRC set /a FOUND+=1
 if %FOUND%==0 goto nothing_found
 
@@ -44,6 +61,10 @@ echo.
 call :install "%P1%" "%B1%"
 call :install "%P2%" "%B2%"
 call :install "%P3%" "%B3%"
+call :install "%P4%" "%B4%"
+call :install "%P5%" "%B5%"
+call :install "%P6%" "%B6%"
+call :install "%P7%" "%B7%"
 echo.
 echo   Zainstalowano %DONE% z %FOUND% wtyczek do folderu:
 echo   "%TARGET%"
@@ -68,7 +89,8 @@ pause
 exit /b 1
 :not_in_zip
 echo   Nie znalazlem zadnej wtyczki. Obok tego pliku powinny lezec foldery
-echo   WERS.vst3, WERS Barwa.vst3 i WERS Refren.vst3, kazdy w calosci.
+echo   WERS.vst3, WERS Barwa.vst3, WERS Refren.vst3, WERS Docisk.vst3,
+echo   WERS Lampa.vst3, WERS Powiew.vst3 i WERS Poglos.vst3, kazdy w calosci.
 echo   Ten plik jest w folderze:
 echo   "%HERE%"
 echo.
@@ -82,6 +104,8 @@ if exist "%HERE%%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%%~1"
 if not defined SRC if exist "%HERE%VST3\%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%VST3\%~1"
 if not defined SRC if exist "%HERE%build\%~2\%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%build\%~2\%~1"
 if not defined SRC if exist "%HERE%..\build\%~2\%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%..\build\%~2\%~1"
+if not defined SRC if exist "%HERE%%~2\%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%%~2\%~1"
+if not defined SRC if exist "%HERE%..\%~2\%~1\Contents\x86_64-win\%~1" set "SRC=%HERE%..\%~2\%~1"
 exit /b 0
 
 :install
